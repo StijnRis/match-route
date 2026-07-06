@@ -1,0 +1,8 @@
+export const ROUTESTACK_HOTEL_FALLBACK_URL =
+  "https://alpha.routestack.ai/hotelsV2/hotelDetailsGrouped?query=H4sIAOxrSmoA/11Ry46bMBT9F9ZFMhBCUmk2SZtgWsiEAAZ2BnuCwQYGyINU/fcaS5Wqriyd573XvzRCx4m1eGJdq33V6Oz1+R6uYe3bQV0+g29XC7IHK0Ui8tTjhQj4BZ3ZicHXKcosPzqvghmOUNhVgWKJe3GGumvoJixDDfu59wRBzzEShym/yFweVpjtvhPkVfgifW1ol0flg4UV8mK/ZAU9cZulY/G/yPEAlJct+gBkachTM7jnyqc0dWElN+J6Nqw79v+8sdSWQmkfC4fTIJbcFKEDyMzr0i0y9HzlF9V9LyyvwciuyDF5LXl5yn+UBs9ixN9x0zyjY38IYuMztwKvSCszE0aN4+1nEh18yc9R2+98kYfvEVhmmwmyAUYGT1z+UHuI6i6z5S7gTfuilRUtG7gc3wTmWgeODuy/8Ok2/YtvJD4N+E45p8MoGWSNrGiTKTLzXe4mI3F9dqrVGh1Gz+aMCC9nuEaGsU3Pb6quGwbK1X9DIiPABpsGxVi3PgjR7YJSvfigWAe4dLaOYVj2aiVtw62dmKDR3FNpqrqJcomqV8VY27VjrDaO9vsP8Xkz31MCAAA=";
+
+export const ROUTESTACK_FLIGHT_FALLBACK_URL =
+  "https://evolve.routestack.ai/flight/traveller";
+
+export const ROUTESTACK_CAR_FALLBACK_URL =
+  "https://evolve.routestack.ai/carTraveller";

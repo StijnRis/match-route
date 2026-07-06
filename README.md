@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MatchRoute — Group Trip Coordinator
 
-## Getting Started
+AI-powered group vacation planner built for the RouteStack hackathon.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** + TypeScript + pnpm
+- **Auth.js** (email/password credentials)
+- **Neon** Postgres + Drizzle ORM
+- **Google Gemini** via Vercel AI SDK (generative UI tools)
+- **RouteStack** hotels/flights/cars (OpenAPI client from `routestack.yaml`)
+- **Leaflet** + OpenStreetMap maps
+- **Open-Meteo** weather (free, no key)
+- **Tailwind CSS** + shadcn-style components
+
+## Setup
+
+1. Copy `.env.example` to `.env.local` and fill in values.
+2. Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Push database schema to Neon:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm db:push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Generate RouteStack types (after editing `routestack.yaml`):
 
-## Learn More
+```bash
+pnpm routestack:types
+```
 
-To learn more about Next.js, take a look at the following resources:
+5. Run the dev server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
+- Login / register (no invite emails — in-app invitations)
+- Dashboard with trips and pending invites
+- Shared trip create/settings form
+- 50/50 trip overview + AI chat
+- Generative UI: maps, calendar, budget thermometer, polls, swipe deck, weather
+- Cross-user prompt queue for conflict resolution
+- Conflict timeline page
+- 5 final RouteStack-powered trip recommendations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Demo flow
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Register 2–3 users with different emails.
+2. Create a trip and invite the other emails.
+3. Accept invites from each dashboard.
+4. Open the trip and chat with the AI to set budget, dates, and preferences.
+5. When everyone is onboarded and conflicts resolved, click **Generate 5 trip recommendations**.
