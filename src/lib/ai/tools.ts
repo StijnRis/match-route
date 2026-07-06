@@ -67,7 +67,11 @@ export function createTripTools(
     showVibeSlider: tool({
       description: "Show a vibe slider survey",
       inputSchema: generativeToolSchemas.showVibeSlider,
-      execute: async (data) => ({ type: "showVibeSlider", ...data }),
+      execute: async (data) => ({
+        type: "showVibeSlider",
+        awaitingUserInput: true,
+        ...data,
+      }),
     }),
 
     showWeatherChart: tool({
@@ -88,7 +92,11 @@ export function createTripTools(
     showPoll: tool({
       description: "Show a poll for group decisions",
       inputSchema: generativeToolSchemas.showPoll,
-      execute: async (data) => ({ type: "showPoll", ...data }),
+      execute: async (data) => ({
+        type: "showPoll",
+        awaitingUserInput: true,
+        ...data,
+      }),
     }),
 
     showSwipeDeck: tool({
@@ -96,7 +104,12 @@ export function createTripTools(
       inputSchema: generativeToolSchemas.showSwipeDeck,
       execute: async (data) => {
         const cards = await Promise.all(data.cards.map((c) => withResolvedImage(c)));
-        return { type: "showSwipeDeck", ...data, cards };
+        return {
+          type: "showSwipeDeck",
+          awaitingUserInput: true,
+          ...data,
+          cards,
+        };
       },
     }),
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -50,7 +50,15 @@ export function isToolOutputFailure(output: unknown): boolean {
   return false;
 }
 
-function JsonBlock({ title, data }: { title: string; data: unknown }) {
+function JsonBlock({
+  title,
+  data,
+  horizontalScroll = false,
+}: {
+  title: string;
+  data: unknown;
+  horizontalScroll?: boolean;
+}) {
   const text = formatJson(data);
   if (!text) return null;
 
@@ -59,7 +67,13 @@ function JsonBlock({ title, data }: { title: string; data: unknown }) {
       <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
         {title}
       </p>
-      <pre className="max-h-48 max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-white p-2 text-[11px] leading-relaxed text-zinc-700">
+      <pre
+        className={
+          horizontalScroll
+            ? "max-h-48 max-w-full overflow-auto whitespace-pre rounded-md bg-white p-2 text-[11px] leading-relaxed text-zinc-700"
+            : "max-h-48 max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-white p-2 text-[11px] leading-relaxed text-zinc-700"
+        }
+      >
         {text}
       </pre>
     </div>
@@ -87,11 +101,7 @@ export function ToolCallStatus({
     state === "output-error" ||
     (state === "output-available" && isToolOutputFailure(output));
   const done = state === "output-available" && !failed;
-  const [open, setOpen] = useState(running || failed);
-
-  useEffect(() => {
-    if (running || failed) setOpen(true);
-  }, [running, failed]);
+  const [open, setOpen] = useState(false);
 
   const label = toolLabel(toolName);
   const statusLabel = running ? "Running" : failed ? "Failed" : done ? "Done" : "Pending";
@@ -142,7 +152,7 @@ export function ToolCallStatus({
               </p>
             </div>
           )}
-          <JsonBlock title="Result returned to AI" data={output} />
+          <JsonBlock title="Result returned to AI" data={output} horizontalScroll />
         </div>
       )}
     </div>

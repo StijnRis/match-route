@@ -18,6 +18,7 @@ import {
 import { expireStalePrompts } from "@/lib/trips/readiness";
 import { generateTripRecommendations } from "@/lib/trips/recommendations";
 import { ensureWelcomeMessage } from "@/lib/ai/welcome";
+import { isInteractionWidgetTool } from "@/lib/ai/interaction-tools";
 
 export const maxDuration = 60;
 
@@ -258,21 +259,35 @@ export async function POST(
       }));
 
       if (!finalText) {
-        for (let attempt = 0; attempt < 2 && !finalText; attempt++) {
-          try {
-            finalText = await completeAssistantText({
-              system,
-              messages: messagesForModel,
-              reasoning,
-              toolNames: toolCalls.map((t) => t.toolName),
-            });
-          } catch (completionError) {
-            console.error(
-              `[chat] completeAssistantText attempt ${attempt + 1} failed`,
-              completionError,
-            );
+        const usedInteractionWidget = toolCalls.some((toolCall) =>
+          isInteractionWidgetTool(String(toolCall.toolName)),
+        );
+
+        if (usedInteractionWidget) {
+          finalText = fallbackAssistantMessage(
+            serializedTools.map((t) => ({
+              toolName: String(t.toolName),
+              output: t.result,
+            })),
+          );
+        } else {
+          for (let attempt = 0; attempt < 2 && !finalText; attempt++) {
+            try {
+              finalText = await completeAssistantText({
+                system,
+                messages: messagesForModel,
+                reasoning,
+                toolNames: toolCalls.map((t) => t.toolName),
+              });
+            } catch (completionError) {
+              console.error(
+                `[chat] completeAssistantText attempt ${attempt + 1} failed`,
+                completionError,
+              );
+            }
           }
         }
+
         if (!finalText) {
           finalText = fallbackAssistantMessage(
             serializedTools.map((t) => ({

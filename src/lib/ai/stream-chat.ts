@@ -1,11 +1,13 @@
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,
+  hasToolCall,
   stepCountIs,
   streamText,
   type UIMessage,
   type UIMessageChunk,
 } from "ai";
+import { INTERACTION_WIDGET_TOOL_NAMES } from "@/lib/ai/interaction-tools";
 import {
   getRetryDelayMs,
   getTripModel,
@@ -114,7 +116,10 @@ export async function streamChatWithRetry(
         system: params.system,
         messages: await convertToModelMessages(params.messages),
         tools: params.tools,
-        stopWhen: stepCountIs(8),
+        stopWhen: [
+          stepCountIs(8),
+          hasToolCall(...INTERACTION_WIDGET_TOOL_NAMES),
+        ],
         maxRetries: 0,
         onError: ({ error }) => {
           console.error(`[chat] stream error (${TRIP_MODEL_ID})`, error);
