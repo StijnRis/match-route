@@ -456,7 +456,7 @@ export function ChatPanel({
     !userMessageAlreadyShown(messages, pendingUserText);
 
   return (
-    <div className="flex h-full min-h-[50vh] flex-col border-t bg-white lg:min-h-0 lg:border-l lg:border-t-0">
+    <div className="flex h-full min-h-[50vh] min-w-0 flex-col border-t bg-white lg:min-h-0 lg:border-l lg:border-t-0">
       <div className="shrink-0 border-b px-3 py-3 sm:px-4">
         <h2 className="font-semibold">Trip assistant</h2>
       </div>
@@ -471,7 +471,7 @@ export function ChatPanel({
 
       <ScrollArea className="min-h-0 flex-1 px-3 py-3 sm:px-4">
         <ChatInteractionProvider notifyInteractionResponse={notifyInteractionResponse}>
-          <div className="max-w-full space-y-3 sm:space-y-4">
+          <div className="min-w-0 max-w-full space-y-3 sm:space-y-4">
             {!historyLoaded && !inlineError && (
               <p className="text-sm text-zinc-500">Getting ready…</p>
             )}

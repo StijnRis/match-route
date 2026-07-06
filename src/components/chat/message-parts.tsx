@@ -40,6 +40,10 @@ function InlineWidgetBlock({
     return { ...payload, type: "showSwipeDeck", cards };
   }
 
+  if (toolPart.state === "output-error") {
+    return null;
+  }
+
   if (toolPart.state === "output-available" && toolPart.output != null) {
     const normalized =
       normalizeToolResult(toolPart.output) ??
@@ -140,28 +144,38 @@ export function MessageParts({
             state: string;
             input?: unknown;
             output?: unknown;
+            errorText?: string;
           };
 
           if (INLINE_WIDGET_TOOLS.has(toolName)) {
             return (
-              <InlineWidgetBlock
-                key={i}
-                tripId={tripId}
-                toolName={toolName}
-                toolPart={toolPart}
-                members={members}
-                memberBudgets={memberBudgets}
-              />
+              <div key={i} className="min-w-0 max-w-full space-y-2">
+                <ToolCallStatus
+                  toolName={toolName}
+                  state={toolPart.state}
+                  input={toolPart.input}
+                  output={toolPart.output}
+                  errorText={toolPart.errorText}
+                />
+                <InlineWidgetBlock
+                  tripId={tripId}
+                  toolName={toolName}
+                  toolPart={toolPart}
+                  members={members}
+                  memberBudgets={memberBudgets}
+                />
+              </div>
             );
           }
 
           return (
-            <div key={i} className="space-y-2">
+            <div key={i} className="min-w-0 max-w-full space-y-2">
               <ToolCallStatus
                 toolName={toolName}
                 state={toolPart.state}
                 input={toolPart.input}
                 output={toolPart.output}
+                errorText={toolPart.errorText}
               />
             </div>
           );

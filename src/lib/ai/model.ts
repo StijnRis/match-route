@@ -1,6 +1,6 @@
 import { google } from "@ai-sdk/google";
 
-export const TRIP_MODEL_ID = "gemma-4-31b-it" as const;
+export const TRIP_MODEL_ID = "gemini-3.1-flash-lite" as const;
 
 export function getTripModel() {
   return google(TRIP_MODEL_ID);

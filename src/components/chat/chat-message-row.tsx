@@ -77,10 +77,10 @@ export function ChatMessageRow({
 
   return (
     <div
-      className={`group relative ${
+      className={`group relative min-w-0 max-w-full ${
         isUser
-          ? "ml-2 max-w-full rounded-lg bg-zinc-100 p-3 text-sm sm:ml-6"
-          : "mr-2 max-w-full space-y-2 overflow-visible rounded-lg border p-3 text-sm sm:mr-6"
+          ? "ml-2 rounded-lg bg-zinc-100 p-3 text-sm sm:ml-6"
+          : "mr-2 space-y-2 overflow-hidden rounded-lg border p-3 text-sm sm:mr-6"
       }`}
     >
       <div className="absolute right-2 top-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
@@ -99,7 +99,9 @@ export function ChatMessageRow({
       </div>
       <MessageParts tripId={tripId} message={message} members={members} />
       {footer}
-      {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+      {error && (
+        <p className="mt-2 break-words text-xs text-red-600">{error}</p>
+      )}
     </div>
   );
 }

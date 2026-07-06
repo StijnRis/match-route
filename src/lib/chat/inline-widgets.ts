@@ -1,4 +1,4 @@
-/** Generative widgets shown inline — no tool-call chrome. */
+/** Generative widgets rendered inline alongside ToolCallStatus. */
 export const INLINE_WIDGET_TOOLS = new Set([
   "showPoll",
   "showSwipeDeck",

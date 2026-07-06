@@ -13,8 +13,10 @@ export function ChatErrorBubble({
   retrying?: boolean;
 }) {
   return (
-    <div className="mr-2 flex max-w-full items-start gap-2 overflow-visible rounded-lg border border-red-200 bg-red-50 p-3 text-sm sm:mr-6">
-      <p className="min-w-0 flex-1 text-red-800">{message}</p>
+    <div className="mr-2 flex min-w-0 max-w-full items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm sm:mr-6">
+      <p className="min-w-0 flex-1 break-words whitespace-pre-wrap text-red-800">
+        {message}
+      </p>
       <Button
         type="button"
         variant="outline"

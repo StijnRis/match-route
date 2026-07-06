@@ -42,16 +42,24 @@ function formatJson(data: unknown) {
   }
 }
 
+export function isToolOutputFailure(output: unknown): boolean {
+  if (!output || typeof output !== "object") return false;
+  const data = output as Record<string, unknown>;
+  if ("success" in data && data.success === false) return true;
+  if ("saved" in data && data.saved === false) return true;
+  return false;
+}
+
 function JsonBlock({ title, data }: { title: string; data: unknown }) {
   const text = formatJson(data);
   if (!text) return null;
 
   return (
-    <div className="space-y-1">
+    <div className="min-w-0 max-w-full space-y-1">
       <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
         {title}
       </p>
-      <pre className="max-h-48 overflow-auto rounded-md bg-white p-2 text-[11px] leading-relaxed text-zinc-700">
+      <pre className="max-h-48 max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-white p-2 text-[11px] leading-relaxed text-zinc-700">
         {text}
       </pre>
     </div>
@@ -63,23 +71,27 @@ export function ToolCallStatus({
   state,
   input,
   output,
+  errorText,
 }: {
   toolName: string;
   state: string;
   input?: unknown;
   output?: unknown;
+  errorText?: string;
 }) {
   const running =
     state === "input-streaming" ||
     state === "input-available" ||
     state === "approval-requested";
-  const failed = state === "output-error";
-  const done = state === "output-available";
-  const [open, setOpen] = useState(running);
+  const failed =
+    state === "output-error" ||
+    (state === "output-available" && isToolOutputFailure(output));
+  const done = state === "output-available" && !failed;
+  const [open, setOpen] = useState(running || failed);
 
   useEffect(() => {
-    if (running) setOpen(true);
-  }, [running]);
+    if (running || failed) setOpen(true);
+  }, [running, failed]);
 
   const label = toolLabel(toolName);
   const statusLabel = running ? "Running" : failed ? "Failed" : done ? "Done" : "Pending";
@@ -87,7 +99,7 @@ export function ToolCallStatus({
   return (
     <div
       className={cn(
-        "rounded-md border text-xs",
+        "min-w-0 max-w-full rounded-md border text-xs",
         running && "border-blue-200 bg-blue-50",
         done && "border-emerald-200 bg-emerald-50",
         failed && "border-red-200 bg-red-50",
@@ -115,10 +127,20 @@ export function ToolCallStatus({
         <span className="shrink-0 text-[10px] text-zinc-400">{toolName}</span>
       </button>
       {open && (
-        <div className="space-y-3 border-t border-inherit px-3 py-2">
+        <div className="min-w-0 max-w-full space-y-3 border-t border-inherit px-3 py-2">
           <JsonBlock title="Input" data={input} />
-          {running && !output && (
+          {running && !output && !errorText && (
             <p className="text-zinc-500">Waiting for tool result…</p>
+          )}
+          {errorText && (
+            <div className="min-w-0 max-w-full space-y-1">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+                Error
+              </p>
+              <p className="break-words whitespace-pre-wrap rounded-md bg-white p-2 text-[11px] leading-relaxed text-red-700">
+                {errorText}
+              </p>
+            </div>
           )}
           <JsonBlock title="Result returned to AI" data={output} />
         </div>

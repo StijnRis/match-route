@@ -111,6 +111,13 @@ export function GenerativeWidget({
         />
       );
     case "searchHotels":
+      if (data.success === false) {
+        return (
+          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm break-words text-red-800">
+            Hotel search failed: {String(data.message ?? "Unknown error")}
+          </div>
+        );
+      }
       return (
         <div className="max-w-full space-y-2 overflow-x-auto rounded-lg border p-3 text-sm">
           <p className="font-medium">
@@ -133,6 +140,13 @@ export function GenerativeWidget({
         </div>
       );
     case "searchFlights":
+      if (data.success === false) {
+        return (
+          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm break-words text-red-800">
+            Flight search failed: {String(data.message ?? "Unknown error")}
+          </div>
+        );
+      }
       return (
         <div className="max-w-full space-y-2 overflow-x-auto rounded-lg border p-3 text-sm">
           <p className="font-medium">
@@ -155,6 +169,13 @@ export function GenerativeWidget({
         </div>
       );
     case "searchCars":
+      if (data.success === false) {
+        return (
+          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm break-words text-red-800">
+            Car search failed: {String(data.message ?? "Unknown error")}
+          </div>
+        );
+      }
       return (
         <div className="max-w-full space-y-2 overflow-x-auto rounded-lg border p-3 text-sm">
           <p className="font-medium">
@@ -175,7 +196,7 @@ export function GenerativeWidget({
     case "saveTripIdea":
       if (!data.saved) {
         return (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm break-words text-red-800">
             Could not save trip idea: {String(data.error ?? "Unknown error")}
           </div>
         );
@@ -231,7 +252,7 @@ export function ToolResultBlock({
   if (!type) return null;
 
   return (
-    <div className="my-2 max-w-full overflow-hidden">
+    <div className="my-2 min-w-0 max-w-full overflow-hidden">
       <GenerativeWidget
         tripId={tripId}
         type={type}

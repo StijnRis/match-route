@@ -46,7 +46,9 @@ export default async function TripPage({
     }));
 
   const promptCount =
-    session?.user?.id ? await getOpenPromptCount(session.user.id) : 0;
+    session?.user?.id
+      ? await getOpenPromptCount(session.user.id, { excludeTripId: id })
+      : 0;
 
   let historyRows =
     session?.user?.id

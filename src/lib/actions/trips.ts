@@ -1,7 +1,7 @@
 "use server";
 
 import { auth } from "@/auth";
-import { and, desc, eq, inArray, or } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
@@ -273,13 +273,22 @@ export async function getTripWithMembers(tripId: string) {
   return { trip, members, owner, currentUserId: user.id };
 }
 
-export async function getOpenPromptCount(userId: string) {
+export async function getOpenPromptCount(
+  userId: string,
+  options?: { excludeTripId?: string },
+) {
+  const conditions = [
+    eq(userPrompts.toUserId, userId),
+    eq(userPrompts.status, "open"),
+  ];
+  if (options?.excludeTripId) {
+    conditions.push(ne(userPrompts.tripId, options.excludeTripId));
+  }
+
   const rows = await db
     .select({ id: userPrompts.id })
     .from(userPrompts)
-    .where(
-      and(eq(userPrompts.toUserId, userId), eq(userPrompts.status, "open")),
-    );
+    .where(and(...conditions));
   return rows.length;
 }
 
